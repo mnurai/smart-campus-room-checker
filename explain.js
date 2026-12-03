@@ -21,6 +21,11 @@ const MESSAGE_TO_CODE = [
 ];
 
 // Templated messages use `${room.name}` as a prefix; match by suffix.
+// Issue #1: the duration message now includes the requested minutes; match by prefix.
+const PREFIX_TO_CODE = [
+  ['Booking duration must be between 1 and 120 minutes;', 'TOO_LONG'],
+];
+
 const SUFFIX_TO_CODE = [
   [' is blocked and cannot be booked.', 'ROOM_BLOCKED'],
   [' already has a booking overlapping that time range.', 'OVERLAP'],
@@ -36,6 +41,8 @@ export function toReasonCodes(result) {
     if (typeof message !== 'string') return 'UNKNOWN';
     const exact = MESSAGE_TO_CODE.find(([msg]) => message === msg);
     if (exact) return exact[1];
+    const prefix = PREFIX_TO_CODE.find(([pre]) => message.startsWith(pre));
+    if (prefix) return prefix[1];
     const suffix = SUFFIX_TO_CODE.find(([suf]) => message.endsWith(suf));
     if (suffix) return suffix[1];
     return 'UNKNOWN';
