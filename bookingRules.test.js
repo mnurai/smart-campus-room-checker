@@ -41,7 +41,7 @@ describe('evaluateBooking (pure rule, Practice 09)', () => {
   it('R03 AC2 rejects a 121-minute booking', () => {
     const r = evaluateBooking(OPEN_ROOM, 720, 841, NOW);
     rejected(r);
-    expect(r.errors).toContain('Booking duration must not exceed 120 minutes.');
+    expect(r.errors).toContain('Booking duration must be between 1 and 120 minutes; you requested 121 minutes.');
   });
 
   it('R04 AC2 accepts exactly MAX_DURATION_MINUTES', () => {
@@ -103,7 +103,7 @@ describe('evaluateBooking (pure rule, Practice 09)', () => {
 
   it('R14 AC2 reports only the duration message for a 121-minute booking', () => {
     const r = evaluateBooking(OPEN_ROOM, 720, 841, NOW);
-    expect(r.errors).toEqual(['Booking duration must not exceed 120 minutes.']);
+    expect(r.errors).toEqual(['Booking duration must be between 1 and 120 minutes; you requested 121 minutes.']);
   });
 
   it('R15 AC3 reports only the blocked message for a blocked room', () => {
