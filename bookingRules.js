@@ -17,8 +17,12 @@ export function evaluateBooking(room, start, end, currentMinutes) {
   }
 
   // AC2: reject durations greater than 120 minutes
-  if (end - start > MAX_DURATION_MINUTES) {
-    errors.push('Booking duration must not exceed 120 minutes.');
+  // Issue #1: tell the user the allowed range and what they actually requested.
+  const duration = end - start;
+  if (duration > MAX_DURATION_MINUTES) {
+    errors.push(
+      `Booking duration must be between 1 and ${MAX_DURATION_MINUTES} minutes; you requested ${duration} minutes.`
+    );
   }
 
   if (!room) {
