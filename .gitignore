@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Secrets and environment files (never commit)
+.env
+.env.*
+!.env.example
+
+# Generated test output
+coverage
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
