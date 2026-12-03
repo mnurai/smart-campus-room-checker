@@ -3,6 +3,8 @@
 // checker (bookingRules.js / rooms.js) remains authoritative; this module
 // only narrates a result that was already computed.
 
+import { MAX_DURATION_MINUTES } from './bookingRules.js';
+
 export const KNOWN_REASON_CODES = [
   'AVAILABLE',
   'INVALID_RANGE',
@@ -23,7 +25,7 @@ const MESSAGE_TO_CODE = [
 // Templated messages use `${room.name}` as a prefix; match by suffix.
 // Issue #1: the duration message now includes the requested minutes; match by prefix.
 const PREFIX_TO_CODE = [
-  ['Booking duration must be between 1 and 120 minutes;', 'TOO_LONG'],
+  [`Booking duration must be between 1 and ${MAX_DURATION_MINUTES} minutes;`, 'TOO_LONG'],
 ];
 
 const SUFFIX_TO_CODE = [
